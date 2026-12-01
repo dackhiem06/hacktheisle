@@ -12,9 +12,6 @@
         discordUrl: "https://discord.gg/79xX9mZ934",
         // Thời hạn sự kiện Christmas Sale 2026 (GMT+7 - Việt Nam)
         saleDeadlineISO: "2026-12-31T23:59:59+07:00",
-        // Nhạc nền Giáng Sinh & âm lượng mặc định (0.0 -> 1.0)
-        musicUrl: "assets/audio/Jingle%20Bells.mp3",
-        musicVolume: 0.05
     };
 
     // SVG Icons nội bộ (không cần thư viện icon CDN ngoài)
