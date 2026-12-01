@@ -341,28 +341,6 @@
     margin-top: auto;
 }
 
-/* ---------- Music Toggle Button (iOS Header Pill) ---------- */
-.btn-music {
-    padding: 9px 12px;
-    border-radius: var(--radius-md);
-    background: rgba(255, 255, 255, 0.85);
-    border: 1px solid var(--border-hairline);
-    color: var(--text-secondary);
-    font-size: 0.84rem;
-    font-weight: 600;
-}
-
-.btn-music:hover {
-    background: #ffffff;
-    color: var(--primary);
-}
-
-.btn-music.is-playing {
-    background: var(--primary-soft);
-    border-color: rgba(0, 122, 255, 0.28);
-    color: var(--primary);
-}
-
 /* ---------- Toast Notification ---------- */
 .toast {
     position: fixed;
