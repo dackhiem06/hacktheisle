@@ -15,7 +15,6 @@
         App.initFeatureToggle();
         App.initVideoThumbnails();
         App.initSnowfall();
-        App.initBackgroundMusic();
 
         // Chỉ tự động mở popup Christmas Sale 2026 trên trang có #christmas-modal
         if (document.getElementById("christmas-modal")) {
