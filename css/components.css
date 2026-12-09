@@ -46,16 +46,6 @@
     box-shadow: var(--shadow-card-hover);
 }
 
-.btn-discord {
-    background: var(--discord);
-    color: #ffffff;
-}
-
-.btn-discord:hover {
-    background: var(--discord-hover);
-    transform: translateY(-1px);
-}
-
 .btn-outline-pill {
     padding: 7px 12px;
     font-size: 0.83rem;
@@ -339,6 +329,43 @@
 
 .pricing-card .btn {
     margin-top: auto;
+}
+
+/* Gói tạm hết: bọc xám nhẹ, không tương tác */
+.pricing-card.is-sold-out {
+    cursor: not-allowed;
+    background: rgba(242, 242, 247, 0.92);
+    border-color: rgba(142, 142, 147, 0.28);
+    box-shadow: none;
+    filter: grayscale(0.85);
+    opacity: 0.72;
+}
+
+.pricing-card.is-sold-out:hover,
+.pricing-card.is-sold-out:active {
+    background: rgba(242, 242, 247, 0.92);
+    border-color: rgba(142, 142, 147, 0.28);
+    transform: none;
+    box-shadow: none;
+}
+
+.pricing-card.is-sold-out .pricing-card-price {
+    color: var(--text-muted);
+}
+
+.pricing-soldout-tag {
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #8e8e93;
+    color: #ffffff;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 2px 9px;
+    border-radius: 6px;
+    white-space: nowrap;
 }
 
 /* ---------- Toast Notification ---------- */

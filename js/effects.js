@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Interactive Effects: Full-Page Gentle Snowfall Overlay, Features Toggle & Copy
+   Interactive Effects: Full-Page Gentle Snowfall Overlay, Features Toggle & Copy Buttons
    ========================================================================== */
 
 (function (global) {
@@ -21,35 +21,37 @@
         }, 2400);
     };
 
-    App.initCopyDiscord = function () {
-        const copyBtn = document.getElementById("copy-discord-btn");
-        if (!copyBtn) return;
+    // Sao chép nội dung từ các nút có [data-copy] (VD: số tài khoản ngân hàng)
+    App.initCopyButtons = function () {
+        document.addEventListener("click", function (event) {
+            const btn = event.target.closest("[data-copy]");
+            if (!btn) return;
 
-        copyBtn.addEventListener("click", function () {
-            const url = App.CONFIG.discordUrl;
+            const text = btn.getAttribute("data-copy");
+            const message = btn.getAttribute("data-copy-message") || "Đã sao chép!";
             if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(url).then(
+                navigator.clipboard.writeText(text).then(
                     function () {
-                        App.showToast("Đã sao chép link Discord!");
+                        App.showToast(message);
                     },
                     function () {
-                        fallbackCopy(url);
+                        fallbackCopy(text, message);
                     }
                 );
             } else {
-                fallbackCopy(url);
+                fallbackCopy(text, message);
             }
         });
     };
 
-    function fallbackCopy(text) {
+    function fallbackCopy(text, message) {
         const input = document.createElement("input");
         input.value = text;
         document.body.appendChild(input);
         input.select();
         document.execCommand("copy");
         document.body.removeChild(input);
-        App.showToast("Đã sao chép link Discord!");
+        App.showToast(message);
     }
 
     App.initFeatureToggle = function () {

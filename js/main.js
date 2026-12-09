@@ -11,7 +11,7 @@
         App.renderAll();
         App.initCountdown();
         App.initModals();
-        App.initCopyDiscord();
+        App.initCopyButtons();
         App.initFeatureToggle();
         App.initVideoThumbnails();
         App.initSnowfall();

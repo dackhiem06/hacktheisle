@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Render UI Lists: Key Packages, Support Packages & Feature Details
+   Render UI Lists: Key Packages & Feature Details
    ========================================================================== */
 
 (function (global) {
@@ -9,16 +9,29 @@
 
     function createPricingCard(pkg) {
         const card = document.createElement("article");
-        card.className = pkg.popular ? "pricing-card is-popular" : "pricing-card";
-        card.setAttribute("role", "button");
-        card.setAttribute("tabindex", "0");
-        card.setAttribute("data-open-discord", "true");
-        card.setAttribute(
-            "data-package",
-            pkg.gift ? `${pkg.name} (${pkg.price}) + ${pkg.gift}` : `${pkg.name} (${pkg.price})`
-        );
+        const classes = ["pricing-card"];
+        if (pkg.popular) classes.push("is-popular");
+        if (pkg.soldOut) classes.push("is-sold-out");
+        card.className = classes.join(" ");
+        card.setAttribute("data-package-id", pkg.id);
 
-        if (pkg.popular) {
+        if (pkg.soldOut) {
+            // Gói tạm hết: không cho bấm mua
+            card.setAttribute("aria-disabled", "true");
+            card.setAttribute("title", "Gói này tạm hết");
+        } else {
+            card.setAttribute("role", "button");
+            card.setAttribute("tabindex", "0");
+            card.setAttribute("data-open-payment", pkg.id);
+            card.setAttribute("aria-label", `Mua ${pkg.name} - ${pkg.price}`);
+        }
+
+        if (pkg.soldOut) {
+            const soldTag = document.createElement("span");
+            soldTag.className = "pricing-soldout-tag";
+            soldTag.textContent = "Tạm hết";
+            card.appendChild(soldTag);
+        } else if (pkg.popular) {
             const tag = document.createElement("span");
             tag.className = "pricing-popular-tag";
             tag.textContent = "Phổ biến nhất";
@@ -149,7 +162,6 @@
 
     App.renderAll = function () {
         renderPricingGrid("key-packages-grid", App.KEY_PACKAGES);
-        renderPricingGrid("support-packages-grid", App.SUPPORT_PACKAGES);
         renderFeatureDetails("current-features-list", "upcoming-features-list");
     };
 })(window);

@@ -17,19 +17,22 @@ Trang web tĩnh thuần **HTML + CSS + JavaScript** (không phụ thuộc CDN ha
 │   ├── base.css            # Reset CSS, nền mùa đông, canvas tuyết rơi
 │   ├── layout.css          # Navbar, Hero, Grid bảng giá, Trust bar, Responsive
 │   ├── components.css      # Nút bấm, badge, thẻ gói giá, chi tiết tính năng
-│   └── modals.css          # Popup Christmas Sale 2026 & Popup Discord
+│   └── modals.css          # Popup Christmas Sale 2026 & Popup thanh toán QR
 └── js/
-    ├── data.js             # Dữ liệu gói Key, Hỗ trợ, Tính năng, Link Discord, Deadline
+    ├── data.js             # Dữ liệu gói Key, Tính năng, Thông tin thanh toán QR, Deadline
     ├── render.js           # Tự động render danh sách gói & tính năng ra HTML
     ├── countdown.js        # Đếm ngược thời gian tới 23:59 ngày 31/12/2026
-    ├── modals.js           # Xử lý mở/đóng popup Christmas Sale & Discord
-    ├── effects.js          # Tuyết rơi, copy link Discord, menu mobile, xem chi tiết
+    ├── modals.js           # Xử lý mở/đóng popup Christmas Sale & popup QR (kèm ô nhập SĐT Zalo)
+    ├── effects.js          # Tuyết rơi, copy số tài khoản, xem chi tiết tính năng
     └── main.js             # Điểm khởi chạy khi trang tải xong
 ```
 
 ## Tùy chỉnh nhanh
 
-- **Sửa giá, tên gói, tính năng, link Discord hoặc thời hạn sale**: chỉnh trong `js/data.js`.
+- **Sửa giá, tên gói, tính năng hoặc thời hạn sale**: chỉnh trong `js/data.js`.
+  - `amount`: số tiền dùng để tạo mã QR (vietqr.app) của từng gói.
+  - `soldOut: true`: đánh dấu gói "Tạm hết" (card xám, không bấm mua được).
+- **Sửa tài khoản nhận tiền**: chỉnh `CONFIG.payment` trong `js/data.js` và phần hiển thị trong `#payment-modal` (`index.html`).
 - **Thay hình ảnh khủng long / banner**: ghi đè file `assets/images/hero-dino.jpg`.
 
 ## Hướng dẫn Deploy lên GitHub Pages

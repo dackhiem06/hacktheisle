@@ -220,81 +220,175 @@
     gap: 8px;
 }
 
-/* ---------- Discord Modal ---------- */
-.discord-modal-card {
-    max-width: 450px;
-    padding: 26px 22px 22px;
+/* ---------- Payment QR Modal ---------- */
+.payment-modal-card {
+    max-width: 420px;
+    padding: 24px 22px 20px;
     text-align: center;
 }
 
-.discord-badge-icon {
-    width: 54px;
-    height: 54px;
-    margin: 0 auto 12px;
-    border-radius: 14px;
-    background: var(--discord);
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 8px 18px -6px rgba(88, 101, 242, 0.45);
-}
-
-.discord-selected-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 10px;
-    border-radius: 8px;
-    background: var(--primary-soft);
-    color: var(--primary);
-    font-size: 0.8rem;
-    font-weight: 600;
-    margin-bottom: 10px;
-}
-
-.discord-selected-chip[hidden] {
-    display: none;
-}
-
-.discord-modal-title {
+.payment-modal-title {
     font-size: 1.2rem;
     font-weight: 700;
     letter-spacing: -0.02em;
     color: var(--text-primary);
     line-height: 1.3;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
+    padding: 0 30px;
 }
 
-.discord-modal-desc {
-    font-size: 0.9rem;
-    color: var(--text-secondary);
+.payment-selected-chip {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.payment-amount {
+    color: var(--festive-red-dark);
+}
+
+.payment-qr-box {
+    width: 100%;
+    max-width: 260px;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto 12px;
+    padding: 10px;
+    border-radius: var(--radius-md);
+    background: #ffffff;
+    border: 1px solid var(--border-hairline);
+    box-shadow: var(--shadow-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.payment-qr-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.payment-info-list {
+    text-align: left;
+    border-radius: 10px;
+    background: #f5f7fa;
+    border: 1px solid var(--border-hairline);
+    padding: 4px 12px;
     margin-bottom: 14px;
 }
 
-.discord-link-box {
+.payment-info-list li {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    padding: 9px 10px;
-    border-radius: 10px;
-    background: #f2f4f7;
-    border: 1px solid var(--border-hairline);
-    margin-bottom: 16px;
+    gap: 10px;
+    padding: 7px 0;
+    font-size: 0.84rem;
 }
 
-.discord-link-url {
-    font-size: 0.86rem;
+.payment-info-list li + li {
+    border-top: 1px solid var(--border-hairline);
+}
+
+.payment-info-list span {
+    color: var(--text-secondary);
+}
+
+.payment-info-list strong {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-primary);
+    font-weight: 700;
+    text-align: right;
+}
+
+.payment-zalo-form {
+    text-align: left;
+    margin-bottom: 10px;
+}
+
+.payment-zalo-label {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+}
+
+.payment-zalo-row {
+    display: flex;
+    gap: 8px;
+}
+
+.payment-zalo-input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(15, 23, 42, 0.16);
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 0.92rem;
+    color: var(--text-primary);
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.payment-zalo-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+.payment-zalo-input.is-invalid {
+    border-color: var(--festive-red);
+    box-shadow: 0 0 0 3px rgba(255, 59, 48, 0.18);
+}
+
+.payment-zalo-error {
+    min-height: 0;
+    margin-top: 5px;
+    font-size: 0.78rem;
     font-weight: 600;
-    color: var(--primary);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    color: var(--festive-red-dark);
+}
+
+.payment-zalo-error:empty {
+    display: none;
+}
+
+.payment-zalo-success {
+    display: none;
+    margin-top: 8px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: rgba(52, 199, 89, 0.13);
+    border: 1px solid rgba(52, 199, 89, 0.3);
+    color: #15803d;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.payment-zalo-form.is-submitted .payment-zalo-success {
+    display: block;
+}
+
+.payment-note {
+    font-size: 0.76rem;
+    color: var(--text-muted);
 }
 
 .btn-copy {
-    padding: 5px 10px;
+    padding: 4px 9px;
     border-radius: 7px;
     background: #ffffff;
     border: 1px solid var(--border-hairline);
